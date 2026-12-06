@@ -1,18 +1,19 @@
-// Load variables from the .env file (MONGO_URI) into process.env
+// Load variables from the .env file (MONGO_URI, JWT_SECRET, CLIENT_URL) into process.env
 require('dotenv').config({ quiet: true });
 
-// Treat form dates as Toronto time. Render's servers run in UTC, so without
+// Treat dates as Toronto time. Render's servers run in UTC, so without
 // this a session entered for 3:00 PM would be saved and shown as the wrong time.
 process.env.TZ = 'America/Toronto';
 
 var createError = require('http-errors');
 var express = require('express');
-var path = require('path');
-var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var mongoose = require('mongoose');
+var cors = require('cors');
 
-var indexRouter = require('./routes/index');
+var authRouter = require('./routes/auth');
+// TODO (Avanish): add the sessions router here once routes/sessions.js exists:
+// var sessionsRouter = require('./routes/sessions');
 
 // Connect to MongoDB Atlas using the connection string from .env
 if (!process.env.MONGO_URI) {
@@ -25,32 +26,32 @@ if (!process.env.MONGO_URI) {
 
 var app = express();
 
-// view engine setup: EJS templates live in /views
-app.set('views', path.join(__dirname, 'views'));
-app.set('view engine', 'ejs');
+// CORS: the Angular app runs on a different address (localhost:4200 or Netlify),
+// so the browser only lets it call this API if we allow that address here.
+app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:4200' }));
 
 app.use(logger('dev'));
-app.use(express.json());
-app.use(express.urlencoded({ extended: false })); // reads HTML form data into req.body
-app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'public'))); // serves CSS, images
+app.use(express.json()); // reads JSON request bodies into req.body
 
-app.use('/', indexRouter);
+// Home URL: a simple message so we can see the API is running
+app.get('/', function(req, res) {
+  res.json({ message: 'StudySpot API' });
+});
+
+// API routes
+app.use('/api/auth', authRouter);
+// TODO (Avanish): app.use('/api/sessions', sessionsRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));
 });
 
-// error handler
+// error handler: send errors back as JSON (the Angular app shows the message)
 app.use(function(err, req, res, next) {
-  // set locals, only providing error in development
-  res.locals.message = err.message;
-  res.locals.error = req.app.get('env') === 'development' ? err : {};
-
-  // render the error page
-  res.status(err.status || 500);
-  res.render('error', { title: 'Error' });
+  // Mongoose validation errors (e.g. a required field is empty) are the user's fault: 400
+  var status = err.name === 'ValidationError' ? 400 : (err.status || 500);
+  res.status(status).json({ message: err.message });
 });
 
 module.exports = app;
