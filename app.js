@@ -12,8 +12,7 @@ var mongoose = require('mongoose');
 var cors = require('cors');
 
 var authRouter = require('./routes/auth');
-// TODO (Avanish): add the sessions router here once routes/sessions.js exists:
-// var sessionsRouter = require('./routes/sessions');
+var sessionsRouter = require('./routes/sessions');
 
 // Connect to MongoDB Atlas using the connection string from .env
 if (!process.env.MONGO_URI) {
@@ -40,7 +39,7 @@ app.get('/', function(req, res) {
 
 // API routes
 app.use('/api/auth', authRouter);
-// TODO (Avanish): app.use('/api/sessions', sessionsRouter);
+app.use('/api/sessions', sessionsRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
