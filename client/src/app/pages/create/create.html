@@ -1,0 +1,28 @@
+<h1>Create a Study Session</h1>
+
+@if (error()) {
+  <p class="alert error">{{ error() }}</p>
+}
+
+<!-- #createForm lets us disable the button until every field is filled in -->
+<form class="form" (ngSubmit)="onSubmit()" #createForm="ngForm">
+  <label for="course">Course code</label>
+  <input id="course" name="course" [(ngModel)]="course" placeholder="e.g. INFR3120" required>
+
+  <label for="topic">Topic</label>
+  <input id="topic" name="topic" [(ngModel)]="topic" placeholder="e.g. Express routing" required>
+
+  <label for="date">Date and time</label>
+  <input id="date" name="date" type="datetime-local" [(ngModel)]="date" required>
+
+  <label for="location">Location</label>
+  <input id="location" name="location" [(ngModel)]="location" placeholder="Library room 2 or an online link" required>
+
+  <label for="host">Your name (host)</label>
+  <input id="host" name="host" [(ngModel)]="host" placeholder="e.g. Aarush" required>
+
+  <div class="form-buttons">
+    <button type="submit" class="button" [disabled]="createForm.invalid">Create</button>
+    <a routerLink="/">Back</a>
+  </div>
+</form>
