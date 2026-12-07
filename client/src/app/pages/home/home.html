@@ -1,0 +1,55 @@
+<!-- Hero section: logo, name, tagline and the main button -->
+<section class="hero">
+  <img src="images/logo.svg" alt="StudySpot logo" width="120" height="120">
+  <h1>StudySpot</h1>
+  <p class="tagline">Find, create and manage study sessions with your classmates.</p>
+  <a routerLink="/create" class="button">Create a Study Session</a>
+</section>
+
+<h2>Upcoming Study Sessions</h2>
+
+@if (error()) {
+  <p class="alert error">{{ error() }}</p>
+}
+
+@if (loading()) {
+  <p class="empty">Loading study sessions...</p>
+} @else if (sessions().length === 0 && !error()) {
+  <p class="empty">No study sessions yet. Be the first to create one!</p>
+} @else if (sessions().length > 0) {
+  <!-- The wrapper lets the table scroll sideways on narrow (phone) screens -->
+  <div class="table-wrap">
+    <table class="sessions">
+      <thead>
+        <tr>
+          <th>Course</th>
+          <th>Topic</th>
+          <th>Date</th>
+          <th>Location</th>
+          <th>Host</th>
+          <!-- The Actions column is only shown to logged-in users -->
+          @if (auth.isLoggedIn()) {
+            <th>Actions</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (s of sessions(); track s._id) {
+          <tr>
+            <td>{{ s.course }}</td>
+            <td>{{ s.topic }}</td>
+            <td>{{ formatDate(s.date) }}</td>
+            <td>{{ s.location }}</td>
+            <td>{{ s.host }}</td>
+            @if (auth.isLoggedIn()) {
+              <td class="actions">
+                <a [routerLink]="['/edit', s._id]" class="button small">Edit</a>
+                <button type="button" class="button small danger" (click)="deleteSession(s)">Delete</button>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
