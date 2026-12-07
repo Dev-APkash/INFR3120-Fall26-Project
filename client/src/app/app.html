@@ -4,7 +4,15 @@
     <img src="images/logo.svg" alt="StudySpot logo" width="40" height="40">
     <span>StudySpot</span>
   </a>
-  <!-- TODO (Avanish): navbar - only "Login" when logged out, only "Logout" when logged in -->
+  <!-- Navbar: only "Logout" when logged in, only "Login" when logged out.
+       auth.isLoggedIn() is a signal, so this switches by itself when the user logs in or out. -->
+  <nav class="site-nav">
+    @if (auth.isLoggedIn()) {
+      <button type="button" class="button" (click)="logout()">Logout</button>
+    } @else {
+      <a routerLink="/login" class="button">Login</a>
+    }
+  </nav>
 </header>
 
 <!-- The current page is shown here, based on the URL (see app.routes.ts) -->
