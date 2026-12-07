@@ -1,0 +1,18 @@
+<h1>Login</h1>
+
+@if (error()) {
+  <p class="alert error">{{ error() }}</p>
+}
+
+<!-- #loginForm lets us disable the button until both fields are filled in -->
+<form class="form" (ngSubmit)="onSubmit()" #loginForm="ngForm">
+  <label for="username">Username</label>
+  <input id="username" name="username" [(ngModel)]="username" autocomplete="username" required>
+
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" [(ngModel)]="password" autocomplete="current-password" required>
+
+  <button type="submit" class="button" [disabled]="loginForm.invalid">Login</button>
+  <!-- The navbar only shows "Login", so Register is reached from here -->
+  <p>Need an account? <a routerLink="/register">Register</a></p>
+</form>

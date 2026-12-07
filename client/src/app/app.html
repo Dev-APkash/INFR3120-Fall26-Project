@@ -1,0 +1,17 @@
+<!-- Site header shown on every page -->
+<header class="site-header">
+  <a routerLink="/" class="brand">
+    <img src="images/logo.svg" alt="StudySpot logo" width="40" height="40">
+    <span>StudySpot</span>
+  </a>
+  <!-- TODO (Avanish): navbar - only "Login" when logged out, only "Logout" when logged in -->
+</header>
+
+<!-- The current page is shown here, based on the URL (see app.routes.ts) -->
+<main>
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <p>StudySpot &middot; INFR3120 Fall 2026</p>
+</footer>

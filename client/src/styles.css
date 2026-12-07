@@ -1,3 +1,5 @@
+/* Global styles for every page (carried over from our Part 1 EJS site). */
+
 /* Base layout */
 body {
   margin: 0;
@@ -55,6 +57,12 @@ a {
   background: #2C5282;
 }
 
+/* Greyed out until the form is filled in */
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .button.small {
   padding: 4px 10px;
   font-size: 14px;
@@ -104,22 +112,22 @@ a {
   color: #777;
 }
 
-/* Create / edit form: one field per line */
-.session-form {
+/* Forms (login, register, create, edit): one field per line */
+.form {
   display: flex;
   flex-direction: column;
   gap: 6px;
   max-width: 400px;
 }
 
-.session-form input {
+.form input {
   padding: 8px;
   border: 1px solid #ccc;
   border-radius: 4px;
   font: inherit;
 }
 
-.session-form .button {
+.form .button {
   margin-top: 12px;
   align-self: flex-start;
 }
@@ -129,4 +137,22 @@ a {
   color: #777;
   font-size: 14px;
   padding: 24px;
+}
+
+/* Messages shown above a form, e.g. "Wrong username or password." */
+.alert {
+  box-sizing: border-box; /* padding stays inside the 400px, so it lines up with the inputs */
+  max-width: 400px;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+.alert.error {
+  background: #FEE4E2;
+  color: #912018;
+}
+
+.alert.success {
+  background: #DCFAE6;
+  color: #085D3A;
 }

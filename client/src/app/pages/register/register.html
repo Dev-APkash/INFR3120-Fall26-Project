@@ -1,0 +1,20 @@
+<h1>Register</h1>
+
+@if (error()) {
+  <p class="alert error">{{ error() }}</p>
+}
+@if (success()) {
+  <p class="alert success">{{ success() }} <a routerLink="/login">Go to Login</a></p>
+}
+
+<!-- #registerForm lets us disable the button until both fields are filled in -->
+<form class="form" (ngSubmit)="onSubmit()" #registerForm="ngForm">
+  <label for="username">Username</label>
+  <input id="username" name="username" [(ngModel)]="username" autocomplete="username" required>
+
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" [(ngModel)]="password" autocomplete="new-password" required>
+
+  <button type="submit" class="button" [disabled]="registerForm.invalid">Register</button>
+  <p>Already have an account? <a routerLink="/login">Login</a></p>
+</form>
